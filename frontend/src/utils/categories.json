@@ -1,0 +1,651 @@
+{
+  "version": "1.0.0",
+  "generated_for": "OSS Pulse — Garage Inference Hackathon",
+  "description": "Taxonomy of open source software categories for LLM-powered repo enrichment and discovery. Each category includes a description field optimized for use in LLM prompts.",
+  "total_parent_categories": 12,
+  "categories": [
+
+    {
+      "id": "databases",
+      "label": "Databases & Storage",
+      "description": "Open source systems for storing, querying, and managing structured or unstructured data. Includes relational databases, NoSQL stores, time-series engines, vector databases, and embedded storage solutions.",
+      "icon": "🗄️",
+      "children": [
+        {
+          "id": "databases.relational",
+          "label": "Relational Databases",
+          "description": "SQL-based databases with ACID guarantees, schema enforcement, and join support. Classic row-oriented storage for transactional workloads.",
+          "examples": ["PostgreSQL", "MySQL", "MariaDB", "SQLite", "CockroachDB"]
+        },
+        {
+          "id": "databases.nosql_document",
+          "label": "Document Stores",
+          "description": "Schema-flexible databases that store JSON or BSON documents. Suited for hierarchical or variable-structure data.",
+          "examples": ["MongoDB", "CouchDB", "RethinkDB", "PouchDB", "FerretDB"]
+        },
+        {
+          "id": "databases.nosql_keyvalue",
+          "label": "Key-Value Stores",
+          "description": "High-speed in-memory or on-disk stores with simple get/set semantics. Used for caching, sessions, and real-time leaderboards.",
+          "examples": ["Redis", "Valkey", "KeyDB", "SSDB", "RocksDB"]
+        },
+        {
+          "id": "databases.columnar",
+          "label": "Columnar & Analytical Databases",
+          "description": "Column-oriented databases optimized for analytical queries, aggregations, and large-scale data warehousing workloads (OLAP).",
+          "examples": ["ClickHouse", "DuckDB", "Apache Druid", "Apache Pinot", "StarRocks"]
+        },
+        {
+          "id": "databases.timeseries",
+          "label": "Time-Series Databases",
+          "description": "Databases purpose-built for timestamped data such as metrics, logs, IoT sensor readings, and financial data with efficient compression and time-range queries.",
+          "examples": ["InfluxDB", "TimescaleDB", "QuestDB", "VictoriaMetrics", "Prometheus"]
+        },
+        {
+          "id": "databases.vector",
+          "label": "Vector Databases",
+          "description": "Databases that store high-dimensional embeddings and support approximate nearest-neighbor (ANN) search for semantic similarity use cases like RAG and recommendation systems.",
+          "examples": ["Qdrant", "Weaviate", "Chroma", "Milvus", "LanceDB"]
+        },
+        {
+          "id": "databases.graph",
+          "label": "Graph Databases",
+          "description": "Databases optimized for storing and traversing highly connected data as nodes and edges. Used for social graphs, knowledge graphs, and fraud detection.",
+          "examples": ["Neo4j Community", "ArangoDB", "Dgraph", "JanusGraph", "Nebula Graph"]
+        },
+        {
+          "id": "databases.embedded",
+          "label": "Embedded & Lightweight Databases",
+          "description": "Databases designed to run inside the application process with no separate server. Used in mobile apps, desktop software, and edge devices.",
+          "examples": ["SQLite", "DuckDB", "LevelDB", "LMDB", "BadgerDB"]
+        },
+        {
+          "id": "databases.search",
+          "label": "Search Engines",
+          "description": "Full-text and semantic search platforms with inverted indexes, relevance ranking, and faceting. Used to power search bars and discovery features.",
+          "examples": ["Elasticsearch", "OpenSearch", "MeiliSearch", "Typesense", "Zinc"]
+        },
+        {
+          "id": "databases.object_storage",
+          "label": "Object & File Storage",
+          "description": "S3-compatible or POSIX-compatible distributed storage systems for large binary objects, blobs, and file systems at scale.",
+          "examples": ["MinIO", "Ceph", "SeaweedFS", "Garage", "Zenko"]
+        }
+      ]
+    },
+
+    {
+      "id": "devops",
+      "label": "DevOps & Infrastructure",
+      "description": "Open source tools for building, deploying, operating, and observing software systems. Covers CI/CD, containers, orchestration, infrastructure-as-code, monitoring, and incident management.",
+      "icon": "⚙️",
+      "children": [
+        {
+          "id": "devops.cicd",
+          "label": "CI/CD Pipelines",
+          "description": "Continuous integration and delivery systems that automate building, testing, and deploying software on every code change.",
+          "examples": ["Jenkins", "Woodpecker CI", "Gitea Actions", "Drone", "Tekton"]
+        },
+        {
+          "id": "devops.containers",
+          "label": "Container Runtimes & Tools",
+          "description": "Tools for building, running, and managing Linux containers including OCI-compatible runtimes, image builders, and registries.",
+          "examples": ["Docker", "Podman", "containerd", "Buildah", "Kaniko"]
+        },
+        {
+          "id": "devops.orchestration",
+          "label": "Container Orchestration",
+          "description": "Platforms for scheduling, scaling, and managing containerized workloads across clusters of machines.",
+          "examples": ["Kubernetes", "k3s", "Nomad", "Docker Swarm", "OpenShift OKD"]
+        },
+        {
+          "id": "devops.iac",
+          "label": "Infrastructure as Code",
+          "description": "Tools that let you define, provision, and manage cloud or on-prem infrastructure using declarative configuration files or programming languages.",
+          "examples": ["Terraform", "OpenTofu", "Pulumi", "Crossplane", "Ansible"]
+        },
+        {
+          "id": "devops.monitoring",
+          "label": "Monitoring & Observability",
+          "description": "Systems for collecting, storing, and visualizing metrics, traces, and logs from distributed applications and infrastructure.",
+          "examples": ["Prometheus", "Grafana", "OpenTelemetry", "Jaeger", "Loki"]
+        },
+        {
+          "id": "devops.gitops",
+          "label": "GitOps & Deployment",
+          "description": "Tools that use Git as the source of truth for declarative infrastructure and application delivery, enabling automated reconciliation.",
+          "examples": ["ArgoCD", "Flux", "Flagger", "Spinnaker", "Werf"]
+        },
+        {
+          "id": "devops.secrets",
+          "label": "Secrets & Configuration Management",
+          "description": "Systems for securely storing, rotating, and distributing secrets, API keys, certificates, and environment configurations.",
+          "examples": ["HashiCorp Vault", "Infisical", "Doppler OSS", "SOPS", "External Secrets Operator"]
+        },
+        {
+          "id": "devops.service_mesh",
+          "label": "Service Mesh & Networking",
+          "description": "Infrastructure layers that handle service-to-service communication, mTLS, traffic management, and observability in microservice architectures.",
+          "examples": ["Istio", "Linkerd", "Cilium", "Consul", "Kuma"]
+        },
+        {
+          "id": "devops.incident",
+          "label": "Incident Management & On-Call",
+          "description": "Tools for alerting, escalation, on-call scheduling, and postmortem tracking when systems fail.",
+          "examples": ["Grafana OnCall", "Cabot", "Dispatch", "Signoz", "OpenStatus"]
+        },
+        {
+          "id": "devops.platform_engineering",
+          "label": "Internal Developer Platforms",
+          "description": "Frameworks and portals that give developers self-service access to infrastructure, services, and tooling through a unified interface.",
+          "examples": ["Backstage", "Port", "Humanitec", "Kratix", "Cortex"]
+        }
+      ]
+    },
+
+    {
+      "id": "ai_ml",
+      "label": "AI / ML & Data Science",
+      "description": "Open source frameworks, tools, and platforms for building, training, fine-tuning, serving, and evaluating machine learning and AI models. Includes data pipelines, experiment tracking, and LLM infrastructure.",
+      "icon": "🤖",
+      "children": [
+        {
+          "id": "ai_ml.training_frameworks",
+          "label": "Training Frameworks",
+          "description": "Low-level and high-level frameworks for defining and training neural networks, supporting autograd, distributed training, and hardware acceleration.",
+          "examples": ["PyTorch", "JAX", "TensorFlow", "PaddlePaddle", "MXNet"]
+        },
+        {
+          "id": "ai_ml.llm_inference",
+          "label": "LLM Inference & Serving",
+          "description": "Engines and servers optimized for running large language models in production with low latency, high throughput, and efficient memory management.",
+          "examples": ["vLLM", "llama.cpp", "Ollama", "TGI (Text Generation Inference)", "TensorRT-LLM"]
+        },
+        {
+          "id": "ai_ml.llm_frameworks",
+          "label": "LLM Application Frameworks",
+          "description": "Higher-level frameworks for building LLM-powered applications including chains, agents, RAG pipelines, and multi-model orchestration.",
+          "examples": ["LangChain", "LlamaIndex", "Haystack", "DSPy", "Semantic Kernel"]
+        },
+        {
+          "id": "ai_ml.mlops",
+          "label": "MLOps & Experiment Tracking",
+          "description": "Tools for tracking ML experiments, versioning datasets and models, managing feature stores, and orchestrating training pipelines.",
+          "examples": ["MLflow", "DVC", "Weights & Biases OSS", "ZenML", "Feast"]
+        },
+        {
+          "id": "ai_ml.data_processing",
+          "label": "Data Processing & Pipelines",
+          "description": "Frameworks for distributed data processing, ETL, stream processing, and large-scale batch computation for ML data preparation.",
+          "examples": ["Apache Spark", "Apache Flink", "Ray", "Dask", "Apache Beam"]
+        },
+        {
+          "id": "ai_ml.vector_search",
+          "label": "Embedding & Vector Search Libraries",
+          "description": "Libraries for generating text embeddings, building ANN indexes, and performing fast similarity search at scale without a full vector database.",
+          "examples": ["FAISS", "Annoy", "HNSWlib", "Sentence Transformers", "Voyager"]
+        },
+        {
+          "id": "ai_ml.fine_tuning",
+          "label": "Fine-Tuning & PEFT",
+          "description": "Tools for efficiently adapting pre-trained models to new tasks using techniques like LoRA, QLoRA, RLHF, and instruction tuning.",
+          "examples": ["Unsloth", "Axolotl", "TRL", "LitGPT", "Mergoo"]
+        },
+        {
+          "id": "ai_ml.evaluation",
+          "label": "Model Evaluation & Benchmarking",
+          "description": "Frameworks for evaluating LLM quality, safety, and performance across standard benchmarks and custom datasets.",
+          "examples": ["lm-evaluation-harness", "RAGAS", "DeepEval", "Evals (OpenAI)", "PromptFlow"]
+        },
+        {
+          "id": "ai_ml.notebooks",
+          "label": "Notebooks & Interactive Computing",
+          "description": "Interactive computing environments for data exploration, visualization, and reproducible research.",
+          "examples": ["JupyterLab", "Marimo", "Pluto.jl", "Zeppelin", "Quarto"]
+        },
+        {
+          "id": "ai_ml.classical_ml",
+          "label": "Classical ML Libraries",
+          "description": "Libraries for traditional machine learning algorithms: regression, classification, clustering, dimensionality reduction, and ensemble methods.",
+          "examples": ["scikit-learn", "XGBoost", "LightGBM", "CatBoost", "RAPIDS cuML"]
+        }
+      ]
+    },
+
+    {
+      "id": "backend",
+      "label": "Backend Frameworks & APIs",
+      "description": "Open source frameworks and libraries for building server-side applications, REST APIs, GraphQL services, and RPC systems. Covers multiple programming languages and paradigms.",
+      "icon": "🔧",
+      "children": [
+        {
+          "id": "backend.python",
+          "label": "Python Web Frameworks",
+          "description": "Server-side frameworks for building web applications and APIs in Python, from full-stack batteries-included to minimal microframeworks.",
+          "examples": ["FastAPI", "Django", "Flask", "Litestar", "Sanic"]
+        },
+        {
+          "id": "backend.nodejs",
+          "label": "Node.js Frameworks",
+          "description": "Web application and API frameworks built on Node.js and the V8 JavaScript runtime.",
+          "examples": ["Express", "Fastify", "NestJS", "Hono", "Koa"]
+        },
+        {
+          "id": "backend.go",
+          "label": "Go Web Frameworks",
+          "description": "High-performance web frameworks and HTTP routers built in Go, known for low latency and easy concurrency.",
+          "examples": ["Gin", "Echo", "Chi", "Fiber", "Gorilla Mux"]
+        },
+        {
+          "id": "backend.rust",
+          "label": "Rust Web Frameworks",
+          "description": "Systems-level web frameworks in Rust offering memory safety, zero-cost abstractions, and exceptional performance.",
+          "examples": ["Axum", "Actix-web", "Rocket", "Salvo", "Warp"]
+        },
+        {
+          "id": "backend.graphql",
+          "label": "GraphQL Servers & Tools",
+          "description": "Frameworks and libraries for building and running GraphQL APIs, including schema-first and code-first approaches.",
+          "examples": ["GraphQL Yoga", "Hasura", "Hot Chocolate", "Strawberry", "Juniper"]
+        },
+        {
+          "id": "backend.rpc",
+          "label": "RPC & Protocol Frameworks",
+          "description": "Frameworks for building efficient service-to-service communication using binary protocols, schema definitions, and code generation.",
+          "examples": ["gRPC", "Thrift", "Connect", "tRPC", "Cap'n Proto"]
+        },
+        {
+          "id": "backend.realtime",
+          "label": "Real-Time & WebSocket Frameworks",
+          "description": "Frameworks and servers purpose-built for real-time bidirectional communication including chat, live updates, and collaborative features.",
+          "examples": ["Socket.IO", "Centrifugo", "Phoenix (Elixir)", "Soketi", "μWebSockets"]
+        },
+        {
+          "id": "backend.api_gateways",
+          "label": "API Gateways & Proxies",
+          "description": "Reverse proxies and gateways that handle authentication, rate limiting, routing, and traffic management for backend APIs.",
+          "examples": ["Kong", "Traefik", "Caddy", "APISIX", "Tyk"]
+        },
+        {
+          "id": "backend.orm",
+          "label": "ORMs & Query Builders",
+          "description": "Libraries that map database tables to application objects and provide type-safe query interfaces, reducing raw SQL boilerplate.",
+          "examples": ["Prisma", "Drizzle ORM", "SQLAlchemy", "GORM", "Hibernate"]
+        },
+        {
+          "id": "backend.serverless",
+          "label": "Serverless & Edge Runtimes",
+          "description": "Runtimes and frameworks for deploying functions and applications at the edge or in serverless environments with fast cold starts.",
+          "examples": ["Hono", "Nitro", "Worktop", "SSTv3", "OpenFaaS"]
+        }
+      ]
+    },
+
+    {
+      "id": "frontend",
+      "label": "Frontend & UI",
+      "description": "Open source libraries, frameworks, and component systems for building user interfaces on the web, desktop, and mobile platforms.",
+      "icon": "🎨",
+      "children": [
+        {
+          "id": "frontend.frameworks",
+          "label": "UI Frameworks & Libraries",
+          "description": "JavaScript/TypeScript frameworks and libraries for building reactive, component-based user interfaces for web applications.",
+          "examples": ["React", "Vue", "Svelte", "SolidJS", "Qwik"]
+        },
+        {
+          "id": "frontend.meta_frameworks",
+          "label": "Meta-Frameworks & SSR",
+          "description": "Full-stack frameworks built on top of UI libraries that add file-based routing, server-side rendering, static generation, and deployment integrations.",
+          "examples": ["Next.js", "Nuxt", "SvelteKit", "Astro", "Remix"]
+        },
+        {
+          "id": "frontend.component_libraries",
+          "label": "Component Libraries & Design Systems",
+          "description": "Pre-built accessible UI component collections following design systems. Includes headless, styled, and fully designed variants.",
+          "examples": ["shadcn/ui", "Radix UI", "Headless UI", "Mantine", "Chakra UI"]
+        },
+        {
+          "id": "frontend.css",
+          "label": "CSS Frameworks & Styling",
+          "description": "Utility-first CSS frameworks, CSS-in-JS libraries, and preprocessors for styling web applications.",
+          "examples": ["Tailwind CSS", "UnoCSS", "Panda CSS", "Emotion", "vanilla-extract"]
+        },
+        {
+          "id": "frontend.state_management",
+          "label": "State Management",
+          "description": "Libraries for managing client-side application state, server state synchronization, and reactive data stores.",
+          "examples": ["Zustand", "Jotai", "TanStack Query", "Valtio", "Nanostores"]
+        },
+        {
+          "id": "frontend.charts",
+          "label": "Charts & Data Visualization",
+          "description": "Libraries for building interactive charts, graphs, maps, and data visualizations for web applications.",
+          "examples": ["D3.js", "Recharts", "Chart.js", "Apache ECharts", "Observable Plot"]
+        },
+        {
+          "id": "frontend.animation",
+          "label": "Animation & Motion",
+          "description": "Libraries for creating UI animations, transitions, gestures, and physics-based motion in web and mobile applications.",
+          "examples": ["Framer Motion", "GSAP (open-source tier)", "Motion One", "React Spring", "Auto Animate"]
+        },
+        {
+          "id": "frontend.mobile",
+          "label": "Cross-Platform & Mobile",
+          "description": "Frameworks for building native or hybrid mobile applications using web technologies or shared codebases across iOS and Android.",
+          "examples": ["React Native", "Expo", "Capacitor", "Ionic", "Tauri Mobile"]
+        },
+        {
+          "id": "frontend.desktop",
+          "label": "Desktop App Frameworks",
+          "description": "Frameworks for building cross-platform desktop applications using web technologies or systems languages.",
+          "examples": ["Tauri", "Electron", "Neutralinojs", "Wails", "Flutter Desktop"]
+        },
+        {
+          "id": "frontend.build_tools",
+          "label": "Build Tools & Bundlers",
+          "description": "Tools for bundling, transpiling, and optimizing frontend assets for development and production deployment.",
+          "examples": ["Vite", "esbuild", "Rollup", "Turbopack", "Parcel"]
+        }
+      ]
+    },
+
+    {
+      "id": "messaging",
+      "label": "Messaging, Queues & Event Streaming",
+      "description": "Open source systems for asynchronous communication between services including message brokers, job queues, event buses, and stream processing platforms.",
+      "icon": "📨",
+      "children": [
+        {
+          "id": "messaging.brokers",
+          "label": "Message Brokers",
+          "description": "Pub/sub or point-to-point message brokers that decouple producers and consumers in distributed systems.",
+          "examples": ["Apache Kafka", "RabbitMQ", "NATS", "Apache Pulsar", "Redpanda"]
+        },
+        {
+          "id": "messaging.job_queues",
+          "label": "Job Queues & Background Workers",
+          "description": "Libraries and servers for queuing, scheduling, and executing background jobs or tasks asynchronously.",
+          "examples": ["BullMQ", "Celery", "Sidekiq", "Resque", "River"]
+        },
+        {
+          "id": "messaging.event_streaming",
+          "label": "Event Streaming & CDC",
+          "description": "Platforms for capturing database change events and streaming them to downstream consumers for real-time data synchronization.",
+          "examples": ["Debezium", "Apache Kafka Connect", "Benthos", "Redpanda Connect", "PeerDB"]
+        },
+        {
+          "id": "messaging.workflow",
+          "label": "Workflow Orchestration",
+          "description": "Engines for defining, scheduling, and monitoring complex multi-step workflows or DAGs, often used in data pipelines and business processes.",
+          "examples": ["Apache Airflow", "Prefect", "Temporal", "Conductor", "Windmill"]
+        },
+        {
+          "id": "messaging.websockets",
+          "label": "WebSocket & SSE Servers",
+          "description": "Dedicated servers and frameworks for managing persistent real-time connections at scale using WebSockets or Server-Sent Events.",
+          "examples": ["Centrifugo", "Soketi", "Ably OSS", "Phoenix Channels", "Fanout"]
+        }
+      ]
+    },
+
+    {
+      "id": "security",
+      "label": "Security & Authentication",
+      "description": "Open source tools for authentication, authorization, identity management, secrets handling, vulnerability scanning, and application security.",
+      "icon": "🔒",
+      "children": [
+        {
+          "id": "security.auth",
+          "label": "Authentication & SSO",
+          "description": "Identity providers and authentication frameworks supporting OAuth2, OIDC, SAML, and passwordless flows for web and mobile applications.",
+          "examples": ["Keycloak", "Authelia", "Authentik", "Casdoor", "Zitadel"]
+        },
+        {
+          "id": "security.auth_libraries",
+          "label": "Auth Libraries & SDKs",
+          "description": "Lightweight libraries for implementing authentication flows, session management, and JWT handling in specific languages or frameworks.",
+          "examples": ["NextAuth.js", "Lucia", "Passport.js", "Better Auth", "Auth.js"]
+        },
+        {
+          "id": "security.secrets",
+          "label": "Secrets Management",
+          "description": "Systems for securely storing, distributing, and rotating secrets, credentials, and API keys across applications and infrastructure.",
+          "examples": ["HashiCorp Vault", "Infisical", "SOPS", "Doppler OSS", "Akeyless OSS"]
+        },
+        {
+          "id": "security.scanning",
+          "label": "Vulnerability & Security Scanning",
+          "description": "Tools for scanning source code, containers, dependencies, and infrastructure for known vulnerabilities and misconfigurations.",
+          "examples": ["Trivy", "Grype", "Semgrep", "OWASP ZAP", "Nuclei"]
+        },
+        {
+          "id": "security.network",
+          "label": "Network Security & VPN",
+          "description": "Open source VPN solutions, firewalls, and network security tools for securing connectivity between services and users.",
+          "examples": ["WireGuard", "OpenVPN", "Tailscale (OSS)", "Netmaker", "Headscale"]
+        }
+      ]
+    },
+
+    {
+      "id": "developer_tools",
+      "label": "Developer CLI & Productivity",
+      "description": "Open source command-line tools, terminal utilities, code editors, and developer experience tooling that improve day-to-day software development workflows.",
+      "icon": "🛠️",
+      "children": [
+        {
+          "id": "developer_tools.cli_frameworks",
+          "label": "CLI Frameworks",
+          "description": "Libraries for building rich command-line applications with argument parsing, sub-commands, help text, and interactive prompts.",
+          "examples": ["Click", "Cobra", "Clap (Rust)", "Typer", "oclif"]
+        },
+        {
+          "id": "developer_tools.terminal",
+          "label": "Terminal Emulators & Multiplexers",
+          "description": "Modern terminal emulators, window managers, and session multiplexers for power users and developers.",
+          "examples": ["Alacritty", "Kitty", "Zellij", "tmux", "WezTerm"]
+        },
+        {
+          "id": "developer_tools.shell",
+          "label": "Shell Tools & Utilities",
+          "description": "Modern replacements for classic Unix tools and shell utilities, typically written in Rust or Go for speed and ergonomics.",
+          "examples": ["ripgrep", "fd", "bat", "fzf", "eza"]
+        },
+        {
+          "id": "developer_tools.git_tools",
+          "label": "Git Tools & SCM",
+          "description": "Git extensions, TUI clients, diff tools, and source code management helpers that augment the standard git workflow.",
+          "examples": ["Lazygit", "Delta", "Gitui", "Jujutsu", "Sapling"]
+        },
+        {
+          "id": "developer_tools.code_editors",
+          "label": "Code Editors & IDEs",
+          "description": "Open source text editors and integrated development environments for writing and navigating code.",
+          "examples": ["Neovim", "Helix", "Zed", "Lapce", "VSCodium"]
+        },
+        {
+          "id": "developer_tools.linting",
+          "label": "Linters, Formatters & Static Analysis",
+          "description": "Tools that enforce code style, find bugs statically, and automatically format source code across many languages.",
+          "examples": ["Ruff", "Biome", "ESLint", "Prettier", "Oxc"]
+        },
+        {
+          "id": "developer_tools.api_testing",
+          "label": "API Testing & HTTP Clients",
+          "description": "Tools for testing, debugging, and documenting HTTP APIs including REST clients, load testers, and contract testing frameworks.",
+          "examples": ["Bruno", "Hoppscotch", "k6", "HTTPie", "Rest.nvim"]
+        },
+        {
+          "id": "developer_tools.documentation",
+          "label": "Documentation Tools",
+          "description": "Static site generators and documentation frameworks specialized for technical documentation, API references, and developer guides.",
+          "examples": ["Docusaurus", "MkDocs", "Starlight (Astro)", "Nextra", "Sphinx"]
+        }
+      ]
+    },
+
+    {
+      "id": "data_engineering",
+      "label": "Data Engineering & Analytics",
+      "description": "Open source platforms for building data pipelines, warehouses, lakehouses, transformation layers, and business intelligence tools.",
+      "icon": "📊",
+      "children": [
+        {
+          "id": "data_engineering.etl",
+          "label": "ETL & Data Integration",
+          "description": "Platforms for extracting data from sources, transforming it, and loading it into destinations. Includes EL, ELT, and CDC tools.",
+          "examples": ["Airbyte", "Meltano", "Singer", "dlt", "Fivetran OSS"]
+        },
+        {
+          "id": "data_engineering.transformation",
+          "label": "Data Transformation",
+          "description": "SQL-first or Python-first tools for transforming data inside a warehouse or lakehouse, with dependency management and testing.",
+          "examples": ["dbt", "SQLMesh", "Coalesce", "Soda", "Elementary"]
+        },
+        {
+          "id": "data_engineering.lakehouse",
+          "label": "Lakehouse & Table Formats",
+          "description": "Open table formats and lakehouse frameworks that bring ACID transactions, schema evolution, and time travel to data lakes.",
+          "examples": ["Apache Iceberg", "Delta Lake", "Apache Hudi", "Apache XTable", "Nessie"]
+        },
+        {
+          "id": "data_engineering.bi",
+          "label": "Business Intelligence & Visualization",
+          "description": "Open source BI platforms and dashboarding tools for building charts, dashboards, and reports from databases and warehouses.",
+          "examples": ["Metabase", "Apache Superset", "Redash", "Evidence", "Lightdash"]
+        },
+        {
+          "id": "data_engineering.reverse_etl",
+          "label": "Reverse ETL & Data Activation",
+          "description": "Tools for syncing data from warehouses back into operational tools like CRMs, ad platforms, and customer success tools.",
+          "examples": ["Census OSS", "Grouparoo", "Hightouch OSS", "Polytomic", "Braze Currents OSS"]
+        },
+        {
+          "id": "data_engineering.data_quality",
+          "label": "Data Quality & Observability",
+          "description": "Frameworks for validating, monitoring, and alerting on data quality issues in pipelines and warehouses.",
+          "examples": ["Great Expectations", "Soda Core", "dbt Tests", "Monte Carlo OSS", "Anomalo"]
+        }
+      ]
+    },
+
+    {
+      "id": "cms_content",
+      "label": "CMS, Content & Collaboration",
+      "description": "Open source content management systems, headless CMS platforms, wikis, and collaborative document editors.",
+      "icon": "📝",
+      "children": [
+        {
+          "id": "cms_content.headless_cms",
+          "label": "Headless CMS",
+          "description": "API-first content management systems that store and serve structured content without being tied to a specific frontend presentation layer.",
+          "examples": ["Strapi", "Directus", "Payload", "Sanity OSS", "KeystoneJS"]
+        },
+        {
+          "id": "cms_content.traditional_cms",
+          "label": "Traditional CMS",
+          "description": "Full-stack content management systems with built-in templating, admin UIs, and plugin ecosystems for content-heavy websites.",
+          "examples": ["WordPress", "Ghost", "Drupal", "Joomla", "Plone"]
+        },
+        {
+          "id": "cms_content.wikis",
+          "label": "Wikis & Knowledge Bases",
+          "description": "Collaborative documentation platforms, wikis, and knowledge management systems for teams and communities.",
+          "examples": ["Wiki.js", "BookStack", "Outline", "Docmost", "XWiki"]
+        },
+        {
+          "id": "cms_content.editors",
+          "label": "Rich Text & Collaborative Editors",
+          "description": "Libraries and platforms for building rich text editing experiences with real-time collaboration, comments, and formatting.",
+          "examples": ["TipTap", "ProseMirror", "Lexical", "BlockNote", "Plate"]
+        },
+        {
+          "id": "cms_content.static_site",
+          "label": "Static Site Generators",
+          "description": "Tools that compile content and templates into fast, deployable static HTML websites without runtime servers.",
+          "examples": ["Hugo", "Eleventy", "Jekyll", "Zola", "Pelican"]
+        }
+      ]
+    },
+
+    {
+      "id": "networking",
+      "label": "Networking & Communication",
+      "description": "Open source tools and platforms for DNS, load balancing, proxying, email, VoIP, and other network-layer services.",
+      "icon": "🌐",
+      "children": [
+        {
+          "id": "networking.load_balancers",
+          "label": "Load Balancers & Reverse Proxies",
+          "description": "Software load balancers and reverse proxies for distributing traffic, TLS termination, and HTTP routing.",
+          "examples": ["HAProxy", "Nginx", "Caddy", "Traefik", "Envoy"]
+        },
+        {
+          "id": "networking.dns",
+          "label": "DNS & Service Discovery",
+          "description": "DNS servers, resolvers, and service discovery systems for routing traffic within and between services.",
+          "examples": ["CoreDNS", "PowerDNS", "Pi-hole", "Unbound", "Consul"]
+        },
+        {
+          "id": "networking.email",
+          "label": "Email Servers & Platforms",
+          "description": "Open source email servers, SMTP relays, and full email suite platforms for hosting and sending email.",
+          "examples": ["Postfix", "Dovecot", "Maddy", "Stalwart", "Mailu"]
+        },
+        {
+          "id": "networking.communication",
+          "label": "Team Communication & Chat",
+          "description": "Self-hosted team communication platforms, chat servers, and video conferencing solutions.",
+          "examples": ["Mattermost", "Rocket.Chat", "Matrix (Synapse)", "Zulip", "Element"]
+        },
+        {
+          "id": "networking.cdn_edge",
+          "label": "CDN & Edge Tools",
+          "description": "Self-hostable CDN software, edge caching layers, and content distribution tools.",
+          "examples": ["Varnish", "Apache Traffic Server", "Nginx as CDN", "Bunny CDN OSS", "Awesome CDN"]
+        }
+      ]
+    },
+
+    {
+      "id": "testing",
+      "label": "Testing & Quality Assurance",
+      "description": "Open source frameworks and tools for unit testing, integration testing, end-to-end testing, load testing, and test infrastructure management.",
+      "icon": "🧪",
+      "children": [
+        {
+          "id": "testing.unit",
+          "label": "Unit & Integration Testing",
+          "description": "Frameworks for writing and running unit tests and integration tests for functions, modules, and services.",
+          "examples": ["Jest", "Vitest", "pytest", "Go testing", "JUnit"]
+        },
+        {
+          "id": "testing.e2e",
+          "label": "End-to-End & Browser Testing",
+          "description": "Tools for automating real browser interactions to test user flows, UI behavior, and cross-browser compatibility.",
+          "examples": ["Playwright", "Cypress", "Selenium", "Puppeteer", "WebdriverIO"]
+        },
+        {
+          "id": "testing.load",
+          "label": "Load & Performance Testing",
+          "description": "Tools for simulating high-traffic loads on APIs, services, and web applications to measure performance and find bottlenecks.",
+          "examples": ["k6", "Locust", "Gatling", "Artillery", "Apache JMeter"]
+        },
+        {
+          "id": "testing.contract",
+          "label": "Contract & API Testing",
+          "description": "Frameworks for testing API contracts between services, ensuring consumers and providers stay in sync.",
+          "examples": ["Pact", "Dredd", "Schemathesis", "Hoverfly", "WireMock"]
+        },
+        {
+          "id": "testing.visual",
+          "label": "Visual & Snapshot Testing",
+          "description": "Tools for catching unintended visual regressions by comparing screenshots or component snapshots between builds.",
+          "examples": ["Storybook", "Chromatic OSS", "Percy OSS", "Reg-suit", "BackstopJS"]
+        }
+      ]
+    }
+
+  ]
+}

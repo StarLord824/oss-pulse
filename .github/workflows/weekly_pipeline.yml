@@ -1,0 +1,21 @@
+name: Weekly Pipeline
+on:
+  schedule:
+    - cron: '0 3 * * 1'   # 3am UTC every Monday
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enrich new repos
+        run: |
+          curl -X POST \
+            "${{ secrets.SUPABASE_URL }}/functions/v1/enrich_new_repos" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
+
+      - name: Generate weekly digest
+        run: |
+          curl -X POST \
+            "${{ secrets.SUPABASE_URL }}/functions/v1/weekly_digest" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"

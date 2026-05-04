@@ -1,0 +1,27 @@
+# Dependencies
+/frontend/node_modules
+scripts/node_modules
+
+# Environment / secrets — never commit these
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# Supabase
+supabase/.env
+supabase/.env.local
+supabase/data
+supabase/migrations/current
+supabase/migrations/new
+supabase/migrations/pending
+supabase/.temp/cli-latest
+supabase/.temp/gotrue-version
+supabase/.temp/pooler-url
+
+# Build / cache
+.next/
+frontend/.next/
+*.tsbuildinfo
